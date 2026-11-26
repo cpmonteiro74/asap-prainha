@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP – Associação de Surfistas e Amigos da Prainha</title>
+<meta name="description" content="História, atuação ambiental, competições e contatos da ASAP – Associação de Surfistas e Amigos da Prainha, Rio de Janeiro.">
+<style>
+  :root {
+    --ocean-900: #062a3a;
+    --ocean-700: #0b4f6c;
+    --ocean-500: #1b8bb0;
+    --foam: #f4f8f9;
+    --sand: #efe4cf;
+    --sand-dark: #c9b28a;
+    --ink: #13232b;
+    --muted: #5a6b73;
+    --radius: 14px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--foam);
+    line-height: 1.65;
+  }
+  a { color: var(--ocean-700); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Navegação */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(6, 42, 58, .92);
+    backdrop-filter: blur(6px);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  nav .logo { color: #fff; font-weight: 800; letter-spacing: .08em; text-decoration: none; font-size: 1.2rem; }
+  nav ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; }
+  nav ul a { color: #d6eaf1; text-decoration: none; font-size: .93rem; }
+  nav ul a:hover { color: #fff; }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* Hero */
+  header.hero {
+    position: relative;
+    color: #fff;
+    background:
+      linear-gradient(180deg, rgba(6,42,58,.78) 0%, rgba(6,42,58,.35) 55%, rgba(6,42,58,.15) 100%),
+      url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Prainha_no_Rio_de_Janeiro.jpg/1920px-Prainha_no_Rio_de_Janeiro.jpg") center 60% / cover no-repeat,
+      var(--ocean-700);
+    padding: 7rem 0 11rem;
+    overflow: hidden;
+    text-shadow: 0 2px 12px rgba(0,0,0,.35);
+  }
+  .hero .brand { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.2rem); }
+  .hero .brand img { height: clamp(150px, 24vw, 240px); width: auto; flex: none; filter: drop-shadow(0 4px 14px rgba(0,0,0,.45)); }
+  .hero .brand h1 { font-size: clamp(1.6rem, 4vw, 2.8rem); letter-spacing: .01em; line-height: 1.15; max-width: 18ch; margin-bottom: 1rem; }
+  .hero .credit {
+    position: absolute; right: 1rem; bottom: 128px; z-index: 1;
+    font-size: .72rem; color: rgba(255,255,255,.8); text-shadow: 0 1px 4px rgba(0,0,0,.6);
+  }
+  .hero .credit a { color: inherit; }
+  nav .logo { display: flex; align-items: center; gap: .5rem; }
+  nav .logo img { height: 44px; width: auto; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); margin: 0; letter-spacing: .06em; line-height: 1; }
+  .hero .sub { font-size: clamp(1.1rem, 2.4vw, 1.45rem); margin: .8rem 0 1.4rem; color: #cfe7ef; max-width: 36ch; }
+  .hero .loc { display: inline-block; padding: .35rem .9rem; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; font-size: .9rem; color: #e3f2f7; }
+  .hero svg.waves { position: absolute; left: 0; bottom: -1px; width: 100%; height: 120px; }
+
+  section { padding: 4.5rem 0; }
+  section.alt { background: #fff; }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); margin: 0 0 1.2rem; color: var(--ocean-900); }
+  h2::after { content: ""; display: block; width: 56px; height: 4px; background: var(--sand-dark); border-radius: 2px; margin-top: .5rem; }
+  .lead { font-size: 1.12rem; max-width: 68ch; }
+  .note {
+    background: var(--sand); border-left: 4px solid var(--sand-dark);
+    padding: .9rem 1.1rem; border-radius: 0 var(--radius) var(--radius) 0; max-width: 68ch;
+  }
+
+  /* Linha do tempo */
+  .timeline { position: relative; margin: 2rem 0 0; padding-left: 2rem; max-width: 760px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 3px; background: var(--ocean-500); opacity: .35; border-radius: 2px; }
+  .event { position: relative; margin-bottom: 1.8rem; }
+  .event::before {
+    content: ""; position: absolute; left: -2rem; top: .35rem;
+    width: 17px; height: 17px; border-radius: 50%;
+    background: #fff; border: 4px solid var(--ocean-500);
+  }
+  .event .year { font-weight: 800; color: var(--ocean-700); font-size: 1.15rem; }
+  .event p { margin: .2rem 0 0; }
+
+  /* Cartões */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+  .card {
+    background: var(--foam); border: 1px solid #dbe6ea; border-radius: var(--radius);
+    padding: 1.4rem 1.4rem 1.2rem;
+  }
+  section:not(.alt) .card { background: #fff; }
+  .card h3 { margin: 0 0 .5rem; color: var(--ocean-900); font-size: 1.12rem; }
+  .card .tag { display: inline-block; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ocean-500); margin-bottom: .3rem; }
+  .card p { margin: 0; }
+
+  /* Destaque do festival */
+  .feature {
+    margin-top: 2rem; border-radius: var(--radius); overflow: hidden;
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    background: var(--ocean-900); color: #e6f3f7;
+  }
+  .feature > div { padding: 2rem; }
+  .feature h3 { color: #fff; margin: 0 0 .4rem; font-size: 1.5rem; }
+  .feature .date { color: var(--sand); font-weight: 700; }
+  .feature .cats { background: var(--ocean-700); }
+  .feature .cats ul { list-style: none; padding: 0; margin: .6rem 0 0; }
+  .feature .cats li { padding: .55rem 0; border-bottom: 1px solid rgba(255,255,255,.15); display: flex; justify-content: space-between; gap: 1rem; }
+  .feature .cats li:last-child { border-bottom: 0; }
+  .feature .cats strong { color: #fff; }
+  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } }
+
+  /* Tabela de dados */
+  table { width: 100%; border-collapse: collapse; margin-top: 1.4rem; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 #dbe6ea; }
+  th, td { text-align: left; padding: .9rem 1.1rem; border-bottom: 1px solid #e5edf0; vertical-align: top; }
+  th { width: 34%; color: var(--ocean-900); font-weight: 600; }
+  td small, th small { display: block; color: var(--muted); font-weight: 400; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+  /* Fontes */
+  .sources { columns: 2 320px; padding-left: 1.1rem; }
+  .sources li { margin-bottom: .5rem; break-inside: avoid; }
+
+  footer { background: var(--ocean-900); color: #a9c7d2; padding: 2.2rem 0; font-size: .9rem; }
+  footer strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#topo"><img src="logo.png" alt=""> ASAP</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#atuacao">Atuação</a></li>
+      <li><a href="#competicoes">Competições</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div class="brand">
+      <img src="logo.png" alt="Logo da ASAP – Prainha Rio">
+      <div>
+        <h1>Associação de Surfistas e Amigos da Prainha</h1>
+        <span class="loc">Prainha · Zona Oeste do Rio de Janeiro · desde 1992</span>
+      </div>
+    </div>
+  </div>
+  <span class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Prainha_no_Rio_de_Janeiro.jpg">Halleypo</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR">CC BY-SA 3.0</a></span>
+  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="rgba(255,255,255,.18)" d="M0,64 C240,112 480,16 720,48 C960,80 1200,24 1440,56 L1440,120 L0,120 Z"/>
+    <path fill="#f4f8f9" d="M0,88 C200,56 420,112 720,84 C1000,58 1220,104 1440,80 L1440,120 L0,120 Z"/>
+  </svg>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <h2>Sobre a ASAP</h2>
+    <p class="lead">
+      A ASAP reúne os surfistas e frequentadores da Prainha, praia entre o Recreio e Grumari,
+      na Zona Oeste do Rio de Janeiro. A associação é filiada à
+      <strong>FESERJ – Federação de Surf do Estado do Rio de Janeiro</strong>.
+    </p>
+  </div>
+</section>
+
+<section class="alt" id="historia">
+  <div class="wrap">
+    <h2>História</h2>
+    <p class="lead">Da mobilização contra um condomínio à criação de um parque natural.</p>
+    <div class="timeline">
+      <div class="event">
+        <div class="year">1989</div>
+        <p>Tudo começou com a negociação de uma moto. No escritório da construtora Santa Isabel,
+        Carlos Eduardo Cardoso, o “Grande”, viu a maquete de um condomínio planejado para o local
+        onde hoje fica o Parque da Prainha.</p>
+      </div>
+      <div class="event">
+        <div class="year">Protesto</div>
+        <p>Os surfistas se mobilizaram contra a obra para proteger o “santuário dos surfistas” do Rio.</p>
+      </div>
+      <div class="event">
+        <div class="year">1990</div>
+        <p>É promulgada a Lei nº 1.534/90, proposta pelo vereador Alfredo Sirkis, que transformou a
+        Prainha em Área de Proteção Ambiental.</p>
+      </div>
+      <div class="event">
+        <div class="year">1992</div>
+        <p>O mesmo grupo funda a ASAP, com o “Grande” como primeiro presidente.</p>
+      </div>
+      <div class="event">
+        <div class="year">2001</div>
+        <p>Depois de anos de luta, a ASAP conquista a criação do
+        <strong>Parque Natural Municipal da Prainha</strong>, uma unidade de conservação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atuacao">
+  <div class="wrap">
+    <h2>Atuação ambiental e na gestão da praia</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Conselho do Parque</span>
+        <h3>Voz dos frequentadores</h3>
+        <p>A ASAP tem assento no Conselho Consultivo do Parque Natural Municipal da Prainha.
+        Na reunião extraordinária de 17/11/2015, pediu a criação do serviço de praia que os frequentadores
+        diziam não existir, com guarda-sóis, cadeiras e uniformes padronizados para os ambulantes.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Segurança e acesso</span>
+        <h3>Proteção da praia</h3>
+        <p>Em 2016 a associação apontava como problemas o abandono de carros, as festas noturnas,
+        a entrada irregular de material de construção e os furtos na área dos quiosques. Por isso
+        defendia a instalação de dois portões em pontos estratégicos para controlar o acesso.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Cultura</span>
+        <h3>Exposição “Praias Cariocas”</h3>
+        <p>Junto com o Parque, promoveu a exposição do artista plástico Guilherme Telles nas areias
+        e no interior do parque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="competicoes">
+  <div class="wrap">
+    <h2>Competições</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Circuito local</span>
+        <h3>Circuito Prainha Master</h3>
+        <p>Circuito de masters organizado pela ASAP e homologado pela FESERJ. Em 2016 teve patrocínio da
+        Prefeitura do Rio, Lojas WQSurf, Sandálias Kenner, AMBEV e Wetworks. Daniel Hardman foi o destaque
+        da última etapa daquele ano.</p>
+      </div>
+      <div class="card">
+        <span class="tag">2015</span>
+        <h3>Circuito Estadual Pós 14</h3>
+        <p>A última etapa foi organizada pela FESERJ em parceria com a ASAP.</p>
+      </div>
+      <div class="card">
+        <span class="tag">WSL · QS 1000</span>
+        <h3>LayBack Pro Rio</h3>
+        <p>A ASAP está entre os apoiadores, ao lado de BOLD Snacks, Orla Rio, Monster Energy,
+        RIOZEN Toyota e Waves.com.br. Segundo o Lance, em 2022 a Prainha colocou o Rio de volta no
+        calendário da WSL depois de 11 anos.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <span class="date">27 a 31 de agosto de 2025</span>
+        <h3>Layback Prainha Surf Festival</h3>
+        <p>Realizado pela ASAP, homologado pela FESERJ e viabilizado pela Lei de Incentivo ao Esporte
+        do Governo Federal. As categorias de base (Sub-12 a Sub-18) valeram para o Circuito Estadual, e as
+        categorias masters, para o ranking local da ASAP.</p>
+      </div>
+      <div class="cats">
+        <strong>Categorias masters</strong>
+        <ul>
+          <li><span>Grand-Master</span><span>nascidos até 1984</span></li>
+          <li><span>Grand-Kahuna</span><span>nascidos até 1974</span></li>
+          <li><span>Grand-Legends</span><span>nascidos até 1964</span></li>
+          <li><span>Inscrição</span><strong>R$ 120 por categoria</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2>Dados institucionais e contato</h2>
+    <table>
+      <tr><th>CNPJ</th><td>68.845.650/0001-71<small>Também usado como chave Pix nas inscrições de campeonatos</small></td></tr>
+      <tr><th>Presidente<small>Segundo a lista de filiadas da FESERJ, sem data, pode estar desatualizado</small></th><td>Antonio Carlos Abrantes, “Nenem”</td></tr>
+      <tr><th>Telefone</th><td><a href="tel:+5521999743540">(21) 99974-3540</a></td></tr>
+      <tr><th>Contato de eventos (2025)</th><td><a href="mailto:beto@surf7seas.com">beto@surf7seas.com</a></td></tr>
+      <tr><th>Representante no Conselho (2015)</th><td>Alberto Castro, no Conselho Consultivo do Parque</td></tr>
+      <tr><th>Site listado</th><td>prainhario.com.br<small>Parece estar fora do ar</small></td></tr>
+    </table>
+    <p class="note" style="margin-top:1.4rem">
+      Para confirmar a diretoria atual, procure a FESERJ ou a administração do Parque Natural Municipal da Prainha.
+    </p>
+  </div>
+</section>
+
+<section class="alt" id="fontes">
+  <div class="wrap">
+    <h2>Fontes</h2>
+    <ul class="sources">
+      <li><a href="https://feserj.org.br/daniel-hardman-consagrado-no-prainha-surf-masters/">FESERJ: Daniel Hardman consagrado no Prainha Surf Masters (2016)</a></li>
+      <li><a href="https://feserj.org.br/tag/rj/">FESERJ: Filiadas</a></li>
+      <li><a href="https://feserj.org.br/exposicao-praias-cariocas/">FESERJ: Exposição Praias Cariocas</a></li>
+      <li><a href="http://www.rio.rj.gov.br/dlstatic/10112/5655916/4150154/Ata_17_11_2015.pdf">Prefeitura do Rio: Ata do Conselho Consultivo do PNM da Prainha, 17/11/2015</a></li>
+      <li><a href="https://waves.com.br/noticias/feserj-rio-de-janeiro-prainha-e-palco-do-estadual/">Waves: Prainha é palco do estadual (2025)</a></li>
+      <li><a href="https://www.orlario.com.br/evento/layback-prainha-surf-festival/">Orla Rio: Layback Prainha Surf Festival</a></li>
+      <li><a href="https://www.worldsurfleague.com/posts/503429/top-seeds-light-up-prainha-at-the-layback-pro-in-rio-de-janeiro">WSL: Top Seeds Light Up Prainha at the LayBack Pro</a></li>
+      <li><a href="https://www.lance.com.br/mais-esportes/world-surf-league-veja-onde-e-quando-assistir-a-proxima-etapa-do-campeonato-de-surf.html">Lance: WSL LayBack Pro Prainha</a></li>
+      <li><a href="http://www.niteroitv.com.br/guia/coluna_tirando.asp">Niterói TV: Coluna Tirando Onda</a></li>
+      <li><a href="https://www.lance.com.br/saude-fitness/marcado-para-o-proximo-domingo-evento-de-surfe-em-grumari-no-rio-promove-incentivo-a-saude-e-ao-bem-estar.html">Lance: Evento de surfe em Grumari (ASAG)</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>ASAP – Associação de Surfistas e Amigos da Prainha</strong> · Prainha, Rio de Janeiro<br>
+    Página informativa montada a partir de fontes públicas. Atualizada em novembro de 2026.
+  </div>
+</footer>
+
+</body>
+</html>
